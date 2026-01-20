@@ -43,6 +43,15 @@ export default function DownloadPage() {
     document.body.removeChild(link);
   };
 
+  const handleExperimentalDownload = () => {
+    const link = document.createElement('a');
+    link.href = '/Orion_0.0.0_x64-setup.exe';
+    link.download = 'Orion_0.0.0_x64-setup.exe';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <main className="min-h-screen bg-[#050508]">
       <Navbar />
@@ -87,14 +96,27 @@ export default function DownloadPage() {
                   <p className="text-zinc-400 mb-6">
                     64-bit installer • Version 0.0.0
                   </p>
-                  <button
-                    onClick={handleDownload}
-                    className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold text-white text-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-105"
-                  >
-                    <Download className="w-5 h-5" />
-                    Download Installer
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <button
+                      onClick={handleDownload}
+                      className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold text-white text-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-105"
+                    >
+                      <Download className="w-5 h-5" />
+                      Download Installer
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                    <button
+                      onClick={handleExperimentalDownload}
+                      className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl font-semibold text-white text-lg hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105"
+                    >
+                      <Download className="w-5 h-5" />
+                      Experimental Version
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                  <p className="text-orange-400 text-sm mt-4">
+                    <strong>Experimental Version:</strong> Contains new features that have not been extensively tested. Expect breaking bugs and instability.
+                  </p>
                 </div>
               </div>
             </div>
