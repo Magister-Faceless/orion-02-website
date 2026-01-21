@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download, BookOpen, Sparkles, Package } from "lucide-react";
+import { Menu, X, Download, BookOpen, Sparkles, Package, Mail } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,6 +22,7 @@ export function Navbar() {
     { href: "/docs", label: "Documentation", icon: BookOpen },
     { href: "/download", label: "Download", icon: Download },
     { href: "/other-projects", label: "Other Projects", icon: Package },
+    { href: "/contact", label: "Contact", icon: Mail },
   ];
 
   return (
